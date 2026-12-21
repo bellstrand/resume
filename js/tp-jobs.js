@@ -862,5 +862,166 @@ function drawRoom(ctx, w, h, st) {
 	}
 }
 
+/* ======================= OFF THE CLOCK — open source + a tattoo flash sheet of hobbies ======================= */
+// live npm numbers (CORS is open on api.npmjs.org); fallback values if the request fails
+const NPM = { month: 2282839, weeks: null };
+fetch("https://api.npmjs.org/downloads/range/last-year/totp-generator").then(r => r.json()).then(d => {
+	const days = d.downloads || []; if (days.length < 60) return; const W = [];
+	for (let i = days.length % 7; i + 7 <= days.length; i += 7) W.push(days.slice(i, i + 7).reduce((s, x) => s + x.downloads, 0));
+	NPM.weeks = W.slice(-26); NPM.month = days.slice(-30).reduce((s, x) => s + x.downloads, 0);
+}).catch(() => {});
+const fmtM = n => (n >= 1e6 ? (n / 1e6).toFixed(2).replace(/0$/, "") + "M" : Math.round(n / 1e3) + "k");
+function npmCard(ctx, x, y, cw, ch, t, time, slim) {
+	if (t <= 0) return; panel(ctx, x, y, cw, ch, t, -0.01);
+	ctx.save(); ctx.globalAlpha *= smooth(t, 0, 0.4);
+	tape(ctx, x + 12, y - 8, "> npm i totp-generator", -0.02, 1, INK, PAPER, slim ? 10 : 12);
+	const n = NPM.month * easeInOut(smooth(t, 0.15, 0.85)), big = slim ? 26 : 30;
+	txt(ctx, x + 14, y + (slim ? 14 : 22) + big, fmtM(n), big, RED, "Anton"); ctx.font = `${big}px Anton`; const nw = ctx.measureText(fmtM(NPM.month)).width;
+	txt(ctx, x + 22 + nw, y + (slim ? 14 : 22) + big * 0.5, "downloads", 10, INK); txt(ctx, x + 22 + nw, y + (slim ? 14 : 22) + big * 0.5 + 12, "every month", 10, INK);
+	// weekly downloads, last 26 weeks
+	const W = NPM.weeks || Array.from({ length: 26 }, (_, i) => 380000 + i * 7000 + Math.sin(i * 1.3) * 25000), mx = Math.max(...W), mn = Math.min(...W) * 0.8;
+	const gx = slim ? x + cw * 0.5 : x + 14, gw = slim ? cw * 0.5 - 14 : cw * 0.5 - 28, gy = y + ch - (slim ? 12 : 30), gh = slim ? ch - 26 : ch - big - 64, bw = gw / W.length;
+	W.forEach((v, i) => { const k = smooth(t, 0.3 + i * 0.015, 0.6 + i * 0.015), bh = (gh * (v - mn) / (mx - mn)) * k; ctx.fillStyle = i === W.length - 1 ? RED : INK; ctx.fillRect(gx + i * bw + 1, gy - bh, bw - 2, bh); });
+	if (!slim) { txt(ctx, gx, gy + 13, "weekly downloads · 6 months", 8, INK); typeBlock(ctx, x + cw * 0.56, y + 38, ["TOTP one-time login codes", "a tiny dependency in", "a lot of login flows", "MIT · open source"], smooth(t, 0.3, 0.9), 9); }
+	ctx.restore();
+}
+// ---- the flashes: each drawn in a 100 × 100 box (−50…50), black ink + red, gently alive ----
+const FLASH = ["SAILING", "WINDSURFING", "ROCK'N'ROLL", "LIVE MUSIC", "PUB QUIZ", "SKYDIVING", "MOUNTAINS", "CRAFT BEER", "FOOD & WINE"];
+const FLASH_SUB = ["MED · CARIBBEAN · ANDAMAN", "", "GBG SOUND", "", "PLAYING TO WIN", "", "", "", ""];
+function waves(g, time, y0 = 32, n = 3) { g.strokeStyle = INK; g.lineWidth = 2; for (let k = 0; k < n; k++) { g.beginPath(); for (let x = -46; x <= 46; x += 4) { const y = y0 + k * 6 + Math.sin(x * 0.18 + time * 2 + k) * 1.8; x === -46 ? g.moveTo(x, y) : g.lineTo(x, y); } g.stroke(); } }
+const P = (g, pts, fill, stroke = INK, lw = 2.2) => { g.beginPath(); pts.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.closePath(); if (fill) { g.fillStyle = fill; g.fill(); } if (stroke) { g.strokeStyle = stroke; g.lineWidth = lw; g.stroke(); } };
+function flashIcon(g, i, time) {
+	g.lineJoin = "round"; g.lineCap = "round";
+	if (i === 0) { // catamaran
+		waves(g, time, 30); g.save(); g.translate(0, Math.sin(time * 1.6) * 1.5); g.rotate(Math.sin(time * 1.2) * 0.03);
+		P(g, [[-34, 14], [34, 14], [29, 19], [-30, 19]], "#4a4540", null); P(g, [[-42, 18], [42, 18], [34, 27], [-36, 27]], INK, null);
+		g.strokeStyle = INK; g.lineWidth = 2.4; g.beginPath(); g.moveTo(0, 16); g.lineTo(0, -46); g.stroke();
+		P(g, [[2, -44], [2, 12], [36, 12]], PAPER); g.save(); g.clip(); g.strokeStyle = "rgba(20,18,16,.35)"; g.lineWidth = 1; for (let k = -44; k < 14; k += 5) { g.beginPath(); g.moveTo(2, k); g.lineTo(40, k + 12); g.stroke(); } g.restore();
+		P(g, [[-2, -40], [-2, 10], [-30, 10]], RED); g.restore();
+	}
+	if (i === 1) { // windsurf
+		waves(g, time, 32); for (let k = 0; k < 6; k++) { const f = (time * 0.8 + k / 6) % 1; g.fillStyle = INK; g.globalAlpha = 1 - f; g.beginPath(); g.arc(-30 - f * 14, 26 - f * 10 + k, 1.6, 0, TAU); g.fill(); } g.globalAlpha = 1;
+		g.save(); g.translate(0, 26); g.rotate(-0.12 + Math.sin(time * 1.4) * 0.05); g.translate(0, -26);
+		g.beginPath(); g.ellipse(0, 26, 36, 4, 0, 0, TAU); g.fillStyle = INK; g.fill();
+		g.strokeStyle = INK; g.lineWidth = 2.4; g.beginPath(); g.moveTo(-4, 24); g.lineTo(6, -44); g.stroke();
+		g.beginPath(); g.moveTo(6, -44); g.quadraticCurveTo(40, -10, 16, 22); g.lineTo(-3, 22); g.closePath(); g.fillStyle = RED; g.fill(); g.strokeStyle = INK; g.stroke();
+		g.strokeStyle = PAPER; g.lineWidth = 1.4; [-26, -10, 6].forEach(y => { g.beginPath(); g.moveTo(3, y); g.lineTo(22, y + 6); g.stroke(); });
+		g.strokeStyle = INK; g.lineWidth = 2.4; g.beginPath(); g.moveTo(-10, 0); g.lineTo(24, -4); g.stroke(); g.restore();
+	}
+	if (i === 2) { // rock'n'roll: bolt + guitar
+		P(g, [[12, -48], [-16, 2], [2, 2], [-10, 48], [24, -8], [6, -8], [20, -48]], RED, null);
+		g.save(); g.rotate(-0.55 + Math.sin(time * 3) * 0.03);
+		g.fillStyle = INK; g.beginPath(); g.arc(0, 22, 17, 0, TAU); g.arc(0, 3, 12, 0, TAU); g.fill();
+		g.fillStyle = PAPER; g.beginPath(); g.arc(0, 10, 5, 0, TAU); g.fill();
+		g.fillStyle = INK; g.fillRect(-3, -46, 6, 44); g.fillRect(-5, -54, 10, 10);
+		g.strokeStyle = PAPER; g.lineWidth = 0.8; [-1.5, 0, 1.5].forEach(d => { g.beginPath(); g.moveTo(d, -46); g.lineTo(d, 30); g.stroke(); });
+		g.restore();
+	}
+	if (i === 3) { // live music: spotlights, mic, crowd
+		const fl = 0.28 + 0.12 * Math.sin(time * 5);
+		g.fillStyle = `rgba(200,16,46,${fl})`; P(g, [[-46, -46], [-38, -46], [6, 34], [-14, 34]], g.fillStyle, null); P(g, [[46, -46], [38, -46], [-6, 34], [14, 34]], `rgba(200,16,46,${0.4 - fl + 0.28})`, null);
+		g.strokeStyle = INK; g.lineWidth = 2.4; g.beginPath(); g.moveTo(0, -8); g.lineTo(0, 30); g.moveTo(-10, 30); g.lineTo(10, 30); g.stroke();
+		g.fillStyle = INK; g.beginPath(); g.ellipse(0, -16, 6, 10, 0, 0, TAU); g.fill(); g.strokeStyle = PAPER; g.lineWidth = 1; for (let k = -22; k < -8; k += 3) { g.beginPath(); g.moveTo(-5, k); g.lineTo(5, k); g.stroke(); }
+		for (let x = -44; x <= 44; x += 11) { const up = Math.sin(time * 4 + x) > 0.3; g.fillStyle = INK; g.beginPath(); g.arc(x, 42, 5, 0, TAU); g.fill(); if (up) { g.strokeStyle = INK; g.lineWidth = 2; g.beginPath(); g.moveTo(x + 3, 38); g.lineTo(x + 7, 26); g.stroke(); } }
+	}
+	if (i === 4) { // pub quiz pint
+		P(g, [[-22, -34], [22, -34], [17, 40], [-17, 40]], PAPER);
+		g.save(); P(g, [[-21, -24], [21, -24], [17, 39], [-17, 39]], "rgba(20,18,16,.12)", null); g.clip();
+		for (let k = 0; k < 7; k++) { const f = (time * 0.35 + k / 7) % 1; g.strokeStyle = INK; g.lineWidth = 1; g.beginPath(); g.arc(-12 + (k * 23) % 24, 36 - f * 58, 1.6, 0, TAU); g.stroke(); } g.restore();
+		g.fillStyle = PAPER; g.strokeStyle = INK; g.lineWidth = 2; [[-16, -34], [-6, -38], [5, -37], [15, -34]].forEach(([x, y]) => { g.beginPath(); g.arc(x, y, 7, 0, TAU); g.fill(); g.stroke(); }); g.fillStyle = PAPER; g.fillRect(-22, -36, 44, 10);
+		g.fillStyle = RED; g.font = "46px Anton"; g.textAlign = "center"; g.fillText("?", 0, 26);
+	}
+	if (i === 5) { // skydiving
+		g.save(); g.translate(0, -30); g.rotate(Math.sin(time * 0.9) * 0.1);
+		for (let k = 0; k < 6; k++) { const a0 = Math.PI + (k / 6) * Math.PI, a1 = Math.PI + ((k + 1) / 6) * Math.PI; g.beginPath(); g.moveTo(0, 10); g.ellipse(0, 10, 42, 26, 0, a0, a1); g.closePath(); g.fillStyle = k % 2 ? PAPER : RED; g.fill(); g.strokeStyle = INK; g.lineWidth = 2; g.stroke(); }
+		g.fillStyle = PAPER; g.fillRect(-44, 10, 88, 4);
+		g.strokeStyle = INK; g.lineWidth = 1; [-42, -21, 21, 42].forEach(x => { g.beginPath(); g.moveTo(x, 10); g.lineTo(0, 54); g.stroke(); });
+		g.fillStyle = INK; g.beginPath(); g.arc(0, 52, 4.5, 0, TAU); g.fill(); g.lineWidth = 3; g.beginPath(); g.moveTo(0, 56); g.lineTo(0, 68); g.moveTo(0, 68); g.lineTo(-5, 76); g.moveTo(0, 68); g.lineTo(5, 76); g.moveTo(-7, 58); g.lineTo(7, 58); g.stroke();
+		g.restore();
+	}
+	if (i === 6) { // mountains + flag
+		P(g, [[-50, 40], [-18, -4], [14, 40]], "#4a4540", null);
+		P(g, [[-40, 40], [4, -36], [48, 40]], INK, null);
+		P(g, [[4, -36], [-9, -16], [-3, -19], [3, -12], [10, -20], [17, -15]], PAPER, null);
+		g.strokeStyle = INK; g.lineWidth = 2; g.beginPath(); g.moveTo(4, -36); g.lineTo(4, -54); g.stroke();
+		const wv = Math.sin(time * 4) * 3; P(g, [[4, -54], [22, -50 + wv], [4, -45]], RED, null);
+	}
+	if (i === 7) { // hop cone
+		g.strokeStyle = INK; g.lineWidth = 2.4; g.beginPath(); g.moveTo(0, -38); g.quadraticCurveTo(4, -48, 12, -50); g.stroke();
+		P(g, [[-2, -38], [-26, -46], [-20, -30]], RED, INK, 1.6); P(g, [[2, -38], [24, -44], [16, -28]], RED, INK, 1.6);
+		const rows = [[1, -30], [2, -18], [3, -6], [3, 6], [2, 18], [1, 30]];
+		rows.forEach(([n, y], r) => { for (let k = 0; k < n; k++) { const x = (k - (n - 1) / 2) * 15 + Math.sin(time * 1.5 + r) * 0.6; g.beginPath(); g.moveTo(x, y - 11); g.quadraticCurveTo(x + 11, y, x, y + 12); g.quadraticCurveTo(x - 11, y, x, y - 11); g.fillStyle = PAPER; g.fill(); g.strokeStyle = INK; g.lineWidth = 2; g.stroke(); g.beginPath(); g.moveTo(x, y - 6); g.lineTo(x, y + 7); g.lineWidth = 1; g.stroke(); } });
+	}
+	if (i === 8) { // food & wine
+		g.save(); g.rotate(0.55); g.fillStyle = INK; g.fillRect(-3, -44, 6, 34); g.beginPath(); g.moveTo(-3, -10); g.lineTo(3, -10); g.lineTo(4, 40); g.lineTo(-4, 40); g.fill(); g.restore();
+		g.save(); g.rotate(-0.55); g.fillStyle = INK; g.fillRect(-2.5, -10, 5, 50); [-6, -2, 2, 6].forEach(x => g.fillRect(x - 1, -40, 2, 22)); g.fillRect(-7, -20, 14, 6); g.restore();
+		g.save(); g.translate(0, -2); const bowl = () => { g.beginPath(); g.moveTo(-16, -36); g.lineTo(16, -36); g.quadraticCurveTo(19, 2, 0, 6); g.quadraticCurveTo(-19, 2, -16, -36); g.closePath(); }; bowl(); g.fillStyle = PAPER; g.fill(); g.save(); g.clip(); const sl = Math.sin(time * 1.8) * 2.5; P(g, [[-20, -14 + sl], [20, -14 - sl], [20, 10], [-20, 10]], RED, null); g.restore(); bowl(); g.strokeStyle = INK; g.lineWidth = 2.2; g.stroke();
+		g.beginPath(); g.moveTo(0, 6); g.lineTo(0, 34); g.stroke(); g.beginPath(); g.ellipse(0, 36, 13, 3, 0, 0, TAU); g.fillStyle = INK; g.fill(); g.restore();
+	}
+}
+// a flash drawn freely (no card): icon + marker label + number, for the looser layouts
+function flashFree(ctx, i, cx, cy, size, rot, t, time, lab = "below", short = false) {
+	if (t <= 0) return; const k = easeInOut(smooth(t, 0, 0.6));
+	ctx.save(); ctx.translate(cx, cy); ctx.rotate(rot); ctx.scale(0.8 + 0.2 * k, 0.8 + 0.2 * k); ctx.globalAlpha *= smooth(t, 0, 0.4);
+	ctx.save(); ctx.scale(size / 100, size / 100); flashIcon(ctx, i, time); ctx.restore();
+	const fs = Math.max(11, size * 0.13); ctx.font = `${fs}px "Permanent Marker"`; ctx.fillStyle = INK; ctx.textAlign = lab === "below" ? "center" : lab === "right" ? "left" : "right";
+	const lx = lab === "below" ? 0 : lab === "right" ? size * 0.56 : -size * 0.56, ly = lab === "below" ? size * 0.66 : size * 0.05;
+	ctx.fillText(FLASH[i].toLowerCase(), lx, ly);
+	if (FLASH_SUB[i] && !(short && FLASH_SUB[i].length > 14)) { ctx.font = `${Math.max(8, fs * 0.62)}px "Special Elite"`; ctx.fillStyle = RED; ctx.fillText(FLASH_SUB[i], lx, ly + fs * 0.95); }
+	ctx.fillStyle = RED; ctx.font = `${Math.max(8, fs * 0.7)}px "Special Elite"`; ctx.textAlign = "left"; ctx.fillText(`no.${String(i + 1).padStart(2, "0")}`, -size * 0.5, -size * 0.46);
+	ctx.restore();
+}
+// the sleeve: one big S of black ink with the designs scattered around it — loose and chaotic,
+// but a small relaxation pass nudges anything that touches the stroke or a neighbour until it's clear
+const SLEEVE_SIZE = [1.18, 0.82, 1.02, 0.9, 1.22, 0.78, 1.08, 0.86, 0.96], SLEEVE_ROT = [-0.12, 0.09, -0.05, 0.14, -0.08, 0.11, -0.13, 0.06, -0.1];
+const _sleeve = {};
+function sleeveLayout(R) {
+	if (_sleeve[R.key]) return _sleeve[R.key];
+	const vert = R.h > R.w * 1.1, pts = vert ? [[R.x + R.w * 0.6, R.y - 10], [R.x - R.w * 0.05, R.y + R.h * 0.35], [R.x + R.w * 1.05, R.y + R.h * 0.62], [R.x + R.w * 0.4, R.y + R.h + 10]] : [[R.x - 10, R.y + R.h * 0.7], [R.x + R.w * 0.3, R.y - R.h * 0.15], [R.x + R.w * 0.66, R.y + R.h * 1.2], [R.x + R.w + 10, R.y + R.h * 0.25]];
+	const path = bezPath(pts, 140), base = Math.min(R.w, R.h) / (vert ? 3.7 : R.mob ? 4.3 : 3.4), half = base * 0.2;
+	// start: alternate sides along the stroke, loosely
+	const D = SLEEVE_SIZE.map((sz, i) => { const f = (i + 0.5) / 9, k = Math.round(f * 140), p = path[k], q = path[Math.min(140, k + 2)], an = Math.atan2(q[1] - p[1], q[0] - p[0]) + Math.PI / 2, side = i % 2 ? 1 : -1, size = base * sz * 0.8; return { size, r: size * 0.7, x: p[0] + Math.cos(an) * side * (size * 0.8 + half), y: p[1] + Math.sin(an) * side * (size * 0.8 + half) }; });
+	// each design = icon circle + label circle; labels need their real width, and the slash zone on the right stays clear
+	const xMax = R.x + R.w * (vert ? 0.9 : 0.94);
+	D.forEach((d, i) => { const fs = Math.max(11, d.size * 0.13), sub = FLASH_SUB[i] && !(R.mob && FLASH_SUB[i].length > 14) ? FLASH_SUB[i].length * fs * 0.62 * 0.55 : 0; d.halfW = Math.max(d.size * 0.52, (Math.max(FLASH[i].length * fs * 0.58, sub)) / 2 + 4); d.labY = d.size * 0.72 + (sub ? fs * 0.5 : 0); d.labR = Math.max(fs * 1.1, d.halfW * 0.55); d.r = d.size * 0.52; });
+	const parts = d => [[d.x, d.y, d.r], [d.x - d.halfW * 0.5, d.y + d.labY, d.labR], [d.x + d.halfW * 0.5, d.y + d.labY, d.labR]];
+	for (let it = 0; it < 400; it++) {
+		D.forEach((d, i) => {
+			parts(d).forEach(([cx, cy, r]) => { for (let k = 0; k <= 140; k += 2) { const [px, py] = path[k], dx = cx - px, dy = cy - py, dist = Math.hypot(dx, dy) || 1, need = r + half + 5; if (dist < need) { d.x += (dx / dist) * (need - dist) * 0.4; d.y += (dy / dist) * (need - dist) * 0.4; } } });
+			D.forEach((e, j) => { if (j <= i) return; parts(d).forEach(([ax, ay, ar]) => parts(e).forEach(([bx, by, br]) => { const dx = bx - ax, dy = by - ay, dist = Math.hypot(dx, dy) || 1, need = ar + br + 4; if (dist < need) { const m = (need - dist) / 4; d.x -= (dx / dist) * m; d.y -= (dy / dist) * m; e.x += (dx / dist) * m; e.y += (dy / dist) * m; } })); });
+			d.x = clamp(d.x, R.x + d.halfW, xMax - d.halfW); d.y = clamp(d.y, R.y + d.size * 0.55, R.y + R.h - d.labY - 10);
+		});
+	}
+	return (_sleeve[R.key] = { path, base, vert, D });
+}
+function lifeSleeve(ctx, R, t, time, a) {
+	const { path, base, vert, D } = sleeveLayout(R);
+	paintReveal(ctx, R.W, R.H, "life-sleeve2" + R.key, g => { charcoal(g, path, base * 0.42, 1, 9); brushPath(g, path, base * 0.26, INK, 1, 31, 0.9, 2); }, a(0.2, 0.9), vert ? [0, R.y] : [R.x, 0], vert ? [0, R.y + R.h] : [R.x + R.w, 0]);
+	// the chaos: red + paper shards on the stroke, ink triangles and red dots scattered, halftone, a red slash, a splash
+	const sh = rng(5); for (let k = 0; k < 14; k++) { const p = path[Math.round(((k + 0.5) / 14) * 140)], al = a(1 + k * 0.05, 0.5); if (al <= 0) continue; ctx.save(); ctx.globalAlpha = al; ctx.translate(p[0] + (sh() - 0.5) * base * 0.5, p[1] + (sh() - 0.5) * base * 0.5); ctx.rotate(sh() * TAU); ctx.fillStyle = k % 3 === 0 ? PAPER : RED; ctx.beginPath(); ctx.moveTo(0, -base * 0.16); ctx.lineTo(base * 0.09, base * 0.1); ctx.lineTo(-base * 0.08, base * 0.08); ctx.fill(); ctx.restore(); }
+	const sc = rng(19); for (let k = 0; k < 16; k++) { const x = R.x + R.w * sc(), y = R.y + R.h * sc(), near = D.some(d => Math.hypot(d.x - x, d.y + d.size * 0.12 - y) < d.r + 6); if (near) continue; const al = a(1.3 + k * 0.04, 0.5); ctx.save(); ctx.globalAlpha = al; ctx.translate(x, y); ctx.rotate(sc() * TAU); if (k % 2) { ctx.fillStyle = RED; ctx.beginPath(); ctx.arc(0, 0, 2 + sc() * 4, 0, TAU); ctx.fill(); } else { ctx.fillStyle = INK; ctx.beginPath(); ctx.moveTo(0, -5); ctx.lineTo(5, 4); ctx.lineTo(-5, 4); ctx.fill(); } ctx.restore(); }
+	dotGradient(ctx, R.x + R.w * (vert ? 0.5 : 0.62), R.y + R.h * (vert ? 0.04 : 0.02), R.w * 0.32, R.h * 0.14, -0.4, 10, 3.8, a(1.1));
+	paintReveal(ctx, R.W, R.H, "life-sleeve-slash2" + R.key, g => slash(g, R.x + R.w * (vert ? 0.96 : 0.985), R.y - 6, R.y + R.h + 6, base * 0.14, 1, 7), a(0.6, 0.5), [0, R.y], [0, R.y + R.h]);
+	inkSplash(ctx, R.x + R.w * 0.04, R.y + R.h * 0.92, base * 0.12, a(1.5, 0.4), 23, INK, -0.8, 1.3);
+	D.forEach((d, i) => flashFree(ctx, i, d.x, d.y + Math.sin(time * 1.1 + i) * 1.5, d.size, SLEEVE_ROT[i], a(0.9 + i * 0.13, 0.7), time, "below", R.mob));
+}
+function drawLife(ctx, w, h, st) {
+	paper(ctx, w, h);
+	const t = st.tChap, time = st.time, a = (k, d = 0.9) => smooth(t, k, k + d), mob = isMob(w, h);
+	const yb = header(ctx, w, h, a, "OFF THE", "CLOCK", "ADVENTURE · LOUD MUSIC · A GOOD TABLE");
+	let R;
+	if (mob) { // phone: a slim npm strip, the sleeve fills the rest
+		const top = yb + 10, bot = h - MOB.peek - 8, roomy = bot - top > 330, nh = roomy ? 58 : 0; // small phones: the swirl needs the room more than the npm strip
+		if (roomy) npmCard(ctx, 14, top + 8, w - 28, nh, a(0.4, 1), time, true);
+		R = { x: 10, y: top + (roomy ? nh + 22 : 4), w: w - 20, h: bot - (top + (roomy ? nh + 22 : 4)), mob: true };
+	} else {
+		const x0 = w * 0.43, x1 = w * 0.95, y0 = h * 0.07, nH = Math.min(150, h * 0.17);
+		npmCard(ctx, x0, h * 0.93 - nH, x1 - x0, nH, a(1.6, 1), time, false);
+		R = { x: x0, y: y0, w: x1 - x0, h: h * 0.93 - nH - 30 - y0 };
+	}
+	R.W = w; R.H = h; R.key = [Math.round(R.x), Math.round(R.y), Math.round(R.w), Math.round(R.h)].join(",");
+	lifeSleeve(ctx, R, t, time, a);
+}
+
 // phone versions: the cropped scenes above, wired in after every draw function exists
 for (const name of Object.keys(MOBILE_CROP)) globalThis[name] = viaCrop(name, globalThis[name]);

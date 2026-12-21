@@ -34,6 +34,7 @@
 	.note p + p { margin-top: 6px; }
 	.note.wide { width: min(500px, 86vw); }
 	.note .stack { margin-top: 8px; font-size: 12px; opacity: .75; }
+	.note a { color: var(--red); text-decoration-thickness: 1px; text-underline-offset: 2px; }
 	.note small { display: block; margin-top: 8px; font-size: 11px; opacity: .55; }
 	.endtxt { position: fixed; inset: 0; display: grid; place-items: center; text-align: center; opacity: 0; pointer-events: none; transition: opacity .5s; }
 	.endtxt.on { opacity: 1; pointer-events: auto; transition-delay: .4s; }
@@ -108,7 +109,8 @@
 <div class="note wide" data-ch="8" data-step="0"><h2>HiQ</h2><h3>Software Developer · consultant, HiQ · 2013 — 2016 · Karlskrona</h3><p>Consulting alongside a design agency: custom web apps and webshops built in Laravel and JavaScript for RC Syd, Blekinge Health Arena, STAC, Areva Uddcomb and more. Lead developer on 5Points, a business development tool for small business owners, with custom D3 metrics and charts.</p><div class="stack">PHP · Laravel · JavaScript · AngularJS · D3</div></div>
 <div class="note wide" data-ch="9" data-step="0"><h2>Ericsson</h2><h3>Software Developer · consultant, HiQ · 2013 — 2014 · Karlskrona</h3><p><b>Utility:</b> plan, control and measure all the energy in a smart home from one screen, and let automation run the dishwasher and other appliances when power is cheapest. Early days for that idea.</p><p><b>E-Commerce:</b> NFC and GPS mobile payments for emerging markets in Africa, where people trust their telecom operator more than a bank and already trade call minutes like money.</p><div class="stack">Java · JavaScript · HTML5 Canvas · Oracle SQL · Sencha Touch</div></div>
 <div class="note wide" data-ch="10" data-step="0"><h2>3D Vision</h2><h3>Software Developer · 2012 · Karlskrona</h3><p>A 360° apartment viewer for new-build homes, in the browser with WebGL back in 2012. Buyers walked around inside their future apartment and changed layout, wallpaper, kitchen and appliances before it was built.</p><div class="stack">JavaScript · WebGL · MongoDB</div></div>
-<div class="endtxt" data-ch="11" data-step="0"><div>
+<div class="note wide" data-ch="11" data-step="0"><h2>Off the clock</h2><h3>Open source · adventure · loud music · a good table</h3><p>I maintain totp-generator, a tiny npm package that hands out one-time login codes about two million times a month. Nobody notices it until it breaks. It doesn't break.</p><p>Off the clock I sail the Mediterranean, the Caribbean and the Andaman Sea, windsurf, jump out of planes and climb things I probably shouldn't. Then rock'n'roll and the Gothenburg sound, live gigs, pub quizzes (I play to win), craft beer and long dinners with good wine.</p><p>Fair warning: I'm upfront and honest. If your plan has a hole in it, you'll hear it from me first, and I'll step on a few toes if that's what it takes to ship the right thing.</p></div>
+<div class="endtxt" data-ch="12" data-step="0"><div>
 	<h2>Let's build<br /><span>something.</span></h2>
 	<a class="btn" href="print.html">print the resume →</a>
 	<div class="contact"><a href="tel:+46739800830">+46 739 800 830</a><a href="mailto:bellstrand@gmail.com">bellstrand@gmail.com</a></div>
@@ -122,7 +124,7 @@
 
 <script src="js/tp-art.js?v=1"></script>
 <script src="js/tp-f4.js?v=1"></script>
-<script src="js/tp-jobs.js?v=1"></script>
+<script src="js/tp-jobs.js?v=12"></script>
 <script>
 /* One screen per chapter: everything builds in on its own. Scroll / swipe / arrows: an ink wipe carries you to the next chapter and holds its title long enough to read. */
 const CH = [
@@ -137,6 +139,7 @@ const CH = [
 	{ name: "HiQ", sub: "2013 — 2016 · consulting", steps: 1, draw: drawWeb },
 	{ name: "Ericsson", sub: "2013 — 2014 · energy + mobile money", steps: 1, draw: drawEricsson },
 	{ name: "3D Vision", sub: "2012 · webgl apartments", steps: 1, draw: drawRoom },
+	{ name: "Off the clock", sub: "adventure · loud music · a good table", steps: 1, draw: drawLife },
 	{ name: "Contact", sub: "let's build something", steps: 1, draw: drawEnd4 },
 ];
 const COVER = 0.35, HOLD = 0, REVEAL = 0.55, WIPE = COVER + HOLD + REVEAL; // a soft fade through paper with a slight drift; the page title says where you are
