@@ -1,8 +1,10 @@
 {
   "scripts": {
-    "dev": "browser-sync start --server --no-inject-changes --files './'"
+    "dev": "browser-sync start --server --no-inject-changes --files './'",
+    "serve": "bun serve.ts"
   },
   "devDependencies": {
+    "@biomejs/biome": "^1.9.4",
     "browser-sync": "^3.0.2"
   }
 }

@@ -1,436 +1,228 @@
 <!DOCTYPE html>
-<html>
-	<head>
-		<title>Magnus Bellstrand Resume</title>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-		<link rel="shortcur icon" href="favicon.ico" />
-		<link
-			href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap"
-			rel="stylesheet"
-		/>
-		<link rel="stylesheet" type="text/css" href="style.css" />
-	</head>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Magnus Bellstrand — Founder &amp; CTO</title>
+<meta name="description" content="Magnus Bellstrand: founder, CTO and engineer. Guest XP, Insert Coin, BRP Systems, the Swedish Coast Guard and more, one animated chapter at a time." />
+<link rel="canonical" href="https://resume.bellstrand.com/" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://resume.bellstrand.com/" />
+<meta property="og:title" content="Magnus Bellstrand — Founder &amp; CTO" />
+<meta property="og:description" content="Founder, CTO and engineer. Twelve years of building products, one animated chapter at a time." />
+<meta property="og:image" content="https://resume.bellstrand.com/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://resume.bellstrand.com/og.png" />
+<meta name="theme-color" content="#efe8dc" />
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Special+Elite&family=Permanent+Marker&family=Stardos+Stencil:wght@400;700&display=swap" rel="stylesheet" />
+<style>
+	:root { --paper: #efe8dc; --ink: #141210; --red: #c8102e; }
+	* { box-sizing: border-box; margin: 0; padding: 0; }
+	html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
+	html { background: var(--paper); color: var(--ink); font: 16px/1.6 "Special Elite", monospace; }
+	.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+	canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+	.note { position: fixed; left: 5vw; bottom: 7vh; width: min(400px, 86vw); padding: 20px 22px 18px; background: #f7f2e8; box-shadow: 4px 5px 0 var(--ink); transform: rotate(-1.2deg) translateY(30px); opacity: 0; transition: .45s cubic-bezier(.2,.7,.2,1); pointer-events: none; }
+	.note.on { opacity: 1; transform: rotate(-1.2deg); transition-delay: .35s; pointer-events: auto; }
+	.note::before { content: ""; position: absolute; top: -11px; left: 42%; width: 80px; height: 22px; background: rgba(20,18,16,.85); transform: rotate(3deg); }
+	.note h2 { font: 700 30px/1 "Stardos Stencil", sans-serif; text-transform: uppercase; }
+	.note h3 { font: 400 13px "Special Elite"; color: var(--red); margin: 6px 0 8px; }
+	.note p { font-size: 14.5px; }
+	.note p + p { margin-top: 6px; }
+	.note.wide { width: min(500px, 86vw); }
+	.note .stack { margin-top: 8px; font-size: 12px; opacity: .75; }
+	.note small { display: block; margin-top: 8px; font-size: 11px; opacity: .55; }
+	.endtxt { position: fixed; inset: 0; display: grid; place-items: center; text-align: center; opacity: 0; pointer-events: none; transition: opacity .5s; }
+	.endtxt.on { opacity: 1; pointer-events: auto; transition-delay: .4s; }
+	.endtxt h2 { font: 400 clamp(48px, 8vw, 120px)/.9 Anton; text-transform: uppercase; }
+	.endtxt h2 span { color: var(--red); }
+	.endtxt a.btn { display: inline-block; margin-top: 28px; padding: 12px 26px; background: var(--ink); color: var(--paper); text-decoration: none; font: 18px "Permanent Marker"; transform: rotate(-2deg); box-shadow: 4px 4px 0 var(--red); }
+	.endtxt a.btn:hover { background: var(--red); box-shadow: 4px 4px 0 var(--ink); }
+	.endtxt .contact { margin-top: 26px; display: flex; gap: 10px 28px; justify-content: center; flex-wrap: wrap; font: 22px "Special Elite"; }
+	.endtxt .contact a { color: var(--ink); text-decoration: none; border-bottom: 2px solid var(--red); }
+	.endtxt .contact a:hover { color: var(--red); }
+	.endtxt .links { margin-top: 16px; }
+	.endtxt .links a { color: var(--ink); margin: 0 10px; }
+	nav { position: fixed; right: 18px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 14px; z-index: 5; }
+	nav .ch { display: flex; align-items: center; justify-content: flex-end; gap: 8px; cursor: pointer; font: 12px "Special Elite"; }
+	nav .ch span { opacity: 0; transform: translateX(6px); transition: .25s; background: var(--ink); color: var(--paper); padding: 1px 8px; }
+	nav .ch:hover span, nav .ch.on span { opacity: 1; transform: none; }
+	nav .ch i { width: 12px; height: 12px; border: 1.5px solid var(--ink); transform: rotate(45deg); transition: .25s; flex: none; }
+	nav .ch.on i { background: var(--red); border-color: var(--red); }
+	nav .ch b { display: flex; gap: 3px; }
+	nav .ch b em { width: 5px; height: 5px; background: var(--ink); opacity: .25; }
+	nav .ch b em.on { opacity: 1; background: var(--red); }
+	.count { position: fixed; right: 22px; bottom: 16px; font: 13px "Special Elite"; z-index: 5; }
+	.count b { font: 26px Anton; color: var(--red); }
+	.hint { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); font: 20px "Permanent Marker"; transition: opacity .4s; pointer-events: none; animation: bob 1.6s ease-in-out infinite; }
+	@keyframes bob { 50% { transform: translate(-50%, 6px); } }
+	/* ---------- portrait / phone: top progress bar, info card as a bottom sheet ---------- */
+	.mbar { display: none; }
+	html.m nav { display: none; }
+	html.m .mbar { display: flex; position: fixed; left: 12px; right: 12px; top: 10px; gap: 3px; z-index: 6; }
+	html.m .mbar i { flex: 1; height: 4px; background: var(--ink); opacity: .18; cursor: pointer; }
+	html.m .mbar i.done { opacity: .55; }
+	html.m .mbar i.on { opacity: 1; background: var(--red); }
+	html.m .count { top: 20px; right: 12px; bottom: auto; font-size: 10px; }
+	html.m .count b { font-size: 15px; }
+	html.sheet .note, html.sheet .note.wide { left: 0; right: 0; bottom: 0; width: auto; max-height: 74vh; overflow: hidden; padding: 20px 18px 22px; box-shadow: 0 -3px 0 var(--ink); transform: translateY(100%); transition: transform .45s cubic-bezier(.2,.7,.2,1), opacity .3s; }
+	html.sheet .note.on { transform: translateY(calc(100% - var(--peek))); }
+	html.sheet .note.on.open { transform: none; overflow-y: auto; }
+	html.sheet .note.on:not(.open) { -webkit-mask-image: linear-gradient(#000 calc(var(--peek) - 26px), transparent calc(var(--peek) - 4px)); mask-image: linear-gradient(#000 calc(var(--peek) - 26px), transparent calc(var(--peek) - 4px)); }
+	html.sheet .note::before { top: 7px; left: 50%; width: 42px; height: 5px; border-radius: 3px; transform: translateX(-50%); background: rgba(20,18,16,.35); }
+	html.sheet .note::after { content: "more ↑"; position: absolute; top: 20px; right: 18px; font: 13px "Permanent Marker"; color: var(--red); }
+	html.sheet .note.open::after { content: "close ↓"; }
+	html.sheet .note h2 { font-size: 24px; padding-right: 70px; }
+	html.sheet .note h3 { font-size: 12px; margin: 4px 0 10px; }
+	html.s .note, html.s .note.wide { right: auto; left: 4vw; width: min(560px, 84vw); }
+	html.s .note::after { top: 16px; }
+	html.s .note h2 { font-size: 21px; }
+	html.m .hint { font-size: 17px; z-index: 1; }
+	html.m .note, html.sheet .note { z-index: 4; }
+	/* phone portrait: the card is a fixed text block at the bottom, always visible (the page title is drawn above) */
+	html.m .note, html.m .note.wide { left: 0; right: 0; bottom: 0; width: auto; padding: 13px 16px calc(14px + env(safe-area-inset-bottom)); box-shadow: 0 -3px 0 var(--ink); transform: translateY(14px); }
+	html.m .note.on { transform: none; }
+	html.m .note::before { display: none; }
+	html.m .note h2 { display: none; }
+	html.m .note h3 { font-size: 11.5px; margin: 0 0 5px; }
+	html.m .note p { font-size: 12.5px; line-height: 1.5; }
+	html.m .note p + p { margin-top: 5px; }
+	html.m .note .stack { font-size: 10.5px; margin-top: 6px; }
+	html.m .endtxt .contact { font-size: 18px; flex-direction: column; align-items: center; gap: 12px; }
+</style>
+</head>
+<body>
+<h1 class="sr">Magnus Bellstrand — founder, CTO and engineer</h1>
+<canvas role="img" aria-label="Animated illustrations for each chapter of Magnus Bellstrand's career"></canvas>
 
-	<body>
-		<page size="A4">
-			<sidebar>
-				<article class="me">
-					<img class="avatar" src="/avatar2.jpg" alt="Magnus Bellstrand" />
-					<span class="name">Magnus Bellstrand</span>
-					<span class="title">Chief Technical Officer</span>
-				</article>
+<div class="note wide" data-ch="1" data-step="0"><h2>Guest XP</h2><h3>Founder &amp; CTO · 2025 — now · Göteborg</h3><p>Guest experience &amp; guest communication for hotels, spas, golf and restaurants. Every stay, order and review becomes one guest profile, so the venue knows who walks through the door and what will make their day.</p><p>Krug for the champagne lover. The reserve list for the wine buyer. A room welcome shaped by last stay's review. Small things, enabled by tech.</p><div class="stack">TypeScript · Bun · React · PostgreSQL · GCP</div></div>
+<div class="note wide" data-ch="2" data-step="0"><h2>BRP Systems</h2><h3>CTO Insert Coin · portfolio company · 2024 — 2025 · Göteborg</h3><p>BRP Systems (Nordic Capital) acquired Insert Coin in 2024. I kept running GWEN, now the engine behind BRP Loyalty, and led retention, engagement and loyalty across the group.</p><p>Sister company Wonder launched the same loyalty features to all its clients in one go, a few weeks after the deal. BRP Loyalty rolled out client by client.</p><div class="stack">TypeScript · React · Node.js · PostgreSQL · GCP · Terraform</div></div>
+<div class="note wide" data-ch="3" data-step="0"><h2>Insert Coin</h2><h3>Chief Technical Officer · 2018 — 2024 · Göteborg</h3><p>Architected and built GWEN from the ground up: loyalty, engagement and gamification for web and app products. Its rules engine turned any event, on any field, into challenges, streaks, badges, levels and rewards (our superpower, and honestly our weakness: it could do almost anything).</p><p>Grew the team from 10 to 40, lifted retention, activity and conversion for Freeletics, SKF, Mr Green, Actic, Twiik, Storytel and Diet Doctor, and ran the technical due diligence for the 2024 exit.</p><div class="stack">TypeScript · React · Node.js · PostgreSQL · GCP · Docker · Terraform · Bash</div></div>
+<div class="note wide" data-ch="4" data-step="0"><h2>Ruter</h2><h3>Cloud Architect · consultant, CBO2 · 2019 · Oslo</h3><p>Architecture and DevOps for Ruter's combined mobility platform: train and bus ticketing built on Kafka and event streaming, running on Kubernetes in AWS.</p><div class="stack">AWS · Kubernetes · Kafka · Kotlin · Java · PostgreSQL</div></div>
+<div class="note wide" data-ch="5" data-step="0"><h2>Stena IT</h2><h3>Cloud Architect · consultant, CBO2 · 2017 — 2018 · Göteborg</h3><p>Ferry bookings and sales pipelines in AWS: A/B/C testing of the booking flow and packaging (cabins, dinners, extras) to lift conversion. Introduced Terraform to the team, so the infrastructure became code.</p><div class="stack">AWS · Terraform · Docker · Node.js · C#</div></div>
+<div class="note wide" data-ch="6" data-step="0"><h2>Improfy</h2><h3>Lead Software Developer · 2016 — 2017 · Göteborg</h3><p>A digital management-consulting platform: surveys, company analysis and prioritised actions, turned into dashboards and management reports that show where internal processes and flows get stuck, and whether the fix worked.</p><div class="stack">AWS · Docker · JavaScript · CoffeeScript · C# · MSSQL · Aurelia</div></div>
+<div class="note wide" data-ch="7" data-step="0"><h2>Swedish Coast Guard</h2><h3>Lead Software Developer · consultant, HiQ · 2015 — 2016</h3><p>Built Sjöbasis, the sea-surveillance map for Swedish authorities: AIS, HELCOM, VMS, radar and satellite fused into one live picture: ~30 000 ships across Europe in real time.</p><p>Clustering to keep the map readable, high-speed replay of ten years of history, and anomalies flagged: ships meeting at sea, nets dragged through closed areas, oil drifting toward the coast. <b data-touch="Tap a ship.">Hover a ship.</b></p><div class="stack">JavaScript · OpenLayers · Java · C++ · PostgreSQL · PostGIS · Elasticsearch · Docker</div></div>
+<div class="note wide" data-ch="8" data-step="0"><h2>HiQ</h2><h3>Software Developer · consultant, HiQ · 2013 — 2016 · Karlskrona</h3><p>Consulting alongside a design agency: custom web apps and webshops built in Laravel and JavaScript for RC Syd, Blekinge Health Arena, STAC, Areva Uddcomb and more. Lead developer on 5Points, a business development tool for small business owners, with custom D3 metrics and charts.</p><div class="stack">PHP · Laravel · JavaScript · AngularJS · D3</div></div>
+<div class="note wide" data-ch="9" data-step="0"><h2>Ericsson</h2><h3>Software Developer · consultant, HiQ · 2013 — 2014 · Karlskrona</h3><p><b>Utility:</b> plan, control and measure all the energy in a smart home from one screen, and let automation run the dishwasher and other appliances when power is cheapest. Early days for that idea.</p><p><b>E-Commerce:</b> NFC and GPS mobile payments for emerging markets in Africa, where people trust their telecom operator more than a bank and already trade call minutes like money.</p><div class="stack">Java · JavaScript · HTML5 Canvas · Oracle SQL · Sencha Touch</div></div>
+<div class="note wide" data-ch="10" data-step="0"><h2>3D Vision</h2><h3>Software Developer · 2012 · Karlskrona</h3><p>A 360° apartment viewer for new-build homes, in the browser with WebGL back in 2012. Buyers walked around inside their future apartment and changed layout, wallpaper, kitchen and appliances before it was built.</p><div class="stack">JavaScript · WebGL · MongoDB</div></div>
+<div class="endtxt" data-ch="11" data-step="0"><div>
+	<h2>Let's build<br /><span>something.</span></h2>
+	<a class="btn" href="print.html">print the resume →</a>
+	<div class="contact"><a href="tel:+46739800830">+46 739 800 830</a><a href="mailto:bellstrand@gmail.com">bellstrand@gmail.com</a></div>
+	<div class="links"><a href="https://github.com/bellstrand">github</a><a href="https://www.linkedin.com/in/bellstrand">linkedin</a></div>
+</div></div>
 
-				<article class="profile">
-					<div class="caption">
-						<img src="./icons/profile.svg" />
-						<h2>Profile</h2>
-					</div>
-					<p>
-						A versatile and driven cto/architect/developer who takes pride in
-						his work and empowers his teams to deliver high quality software. A
-						leader known for providing energy, being upfront and delivering
-						results.
-					</p>
-				</article>
+<nav></nav>
+<div class="mbar"></div>
+<div class="count"></div>
+<div class="hint">scroll ↓</div>
 
-				<article class="objective">
-					<div class="caption">
-						<img src="./icons/leaf.svg" />
-						<h2>Objective</h2>
-					</div>
-					<p>
-						I'm seeking a competitive and challenging environment where I take a
-						leading role and my talents are allowed to prosper and grow. I want
-						to have influence in decision making and the potential to drive a
-						product forward.
-					</p>
-				</article>
+<script src="js/tp-art.js?v=1"></script>
+<script src="js/tp-f4.js?v=1"></script>
+<script src="js/tp-jobs.js?v=1"></script>
+<script>
+/* One screen per chapter: everything builds in on its own. Scroll / swipe / arrows: an ink wipe carries you to the next chapter and holds its title long enough to read. */
+const CH = [
+	{ name: "Magnus", sub: "founder · cto · engineer", steps: 1, draw: drawHero4 },
+	{ name: "Guest XP", sub: "2025 — now · founder & cto", steps: 1, draw: drawGuest },
+	{ name: "BRP Systems", sub: "2024 — 2025 · cto insert coin", steps: 1, draw: drawBRP },
+	{ name: "Insert Coin", sub: "2018 — 2024 · chief technical officer", steps: 1, draw: drawCoin },
+	{ name: "Ruter", sub: "2019 · cloud architect · oslo", steps: 1, draw: drawRuter },
+	{ name: "Stena IT", sub: "2017 — 2018 · cloud architect", steps: 1, draw: drawStena },
+	{ name: "Improfy", sub: "2016 — 2017 · lead software developer", steps: 1, draw: drawImprofy },
+	{ name: "Coast Guard", sub: "2015 — 2016 · karlskrona", steps: 1, draw: drawCoast, hold: 0.6 },
+	{ name: "HiQ", sub: "2013 — 2016 · consulting", steps: 1, draw: drawWeb },
+	{ name: "Ericsson", sub: "2013 — 2014 · energy + mobile money", steps: 1, draw: drawEricsson },
+	{ name: "3D Vision", sub: "2012 · webgl apartments", steps: 1, draw: drawRoom },
+	{ name: "Contact", sub: "let's build something", steps: 1, draw: drawEnd4 },
+];
+const COVER = 0.35, HOLD = 0, REVEAL = 0.55, WIPE = COVER + HOLD + REVEAL; // a soft fade through paper with a slight drift; the page title says where you are
+const canvas = $("canvas"), nav = $("nav"), count = $(".count"), hint = $(".hint");
+const qs = new URLSearchParams(location.search), noteEls = [...document.querySelectorAll("[data-ch]")];
+let ch = 0, step = 0, chapStart = 0, stepStart = 0, wipe = null, lockUntil = 0, now = 0, mouse = [-999, -999], tapAt = -99;
+const variant = clamp(+(qs.get("portrait") || 0) || 0, 0, PV.length - 1); // A is the pick; ?portrait=1..3 still shows the others
 
-				<article class="personality">
-					<div class="caption">
-						<img src="./icons/thunder.svg" />
-						<h2>Personal Skill</h2>
-					</div>
-					<div class="skill">
-						<span>Problem Solving</span>
-						<div class="bar">
-							<i class="active"></i><i class="active"></i><i class="active"></i
-							><i class="active"></i><i class="active"></i><i class="active"></i
-							><i class="active"></i><i class="active"></i><i class="active"></i
-							><i></i>
-						</div>
-					</div>
+const isM = () => innerWidth / innerHeight < 0.85, root = document.documentElement, mbar = $(".mbar");
+const setMode = () => { const m = isM(), sh = !m && innerHeight < 520; root.classList.toggle("m", m); root.classList.toggle("s", sh); root.classList.toggle("sheet", sh); root.style.setProperty("--peek", "58px"); hint.textContent = isM() ? "swipe ↑" : "scroll ↓"; };
+if (matchMedia("(hover: none)").matches) document.querySelectorAll("[data-touch]").forEach(e => (e.textContent = e.dataset.touch));
+CH.forEach((c, i) => { const d = document.createElement("i"); d.onclick = () => jump(i); mbar.append(d); });
+CH.forEach((c, i) => { const d = document.createElement("div"); d.className = "ch"; d.innerHTML = `<span>${String(i + 1).padStart(2, "0")} ${c.name}</span><b>${"<em></em>".repeat(c.steps > 1 ? c.steps : 0)}</b><i></i>`; d.onclick = () => jump(i); nav.append(d); });
 
-					<div class="skill">
-						<span>Teamwork</span>
-						<div class="bar">
-							<i class="active"></i><i class="active"></i><i class="active"></i
-							><i class="active"></i><i class="active"></i><i class="active"></i
-							><i class="active"></i><i class="active"></i><i></i><i></i>
-						</div>
-					</div>
+let navH = false; // true while a left/right swipe triggers the change, so the drift goes sideways
+function startWipe(to, toStep, dir) { wipe = { start: now, to, toStep, dir, h: navH, swapped: false }; lockUntil = now + WIPE + 0.2; hint.style.opacity = 0; ui(); }
+function go(dir, force = false) {
+	if (wipe || (!force && now < lockUntil)) return;
+	hint.style.opacity = 0;
+	if (dir > 0) { if (step < CH[ch].steps - 1) { step++; stepStart = now; lockUntil = now + 0.8; ui(); } else if (ch < CH.length - 1) startWipe(ch + 1, 0, 1); }
+	else { if (step > 0) { step--; stepStart = now - 30; lockUntil = now + 0.8; ui(); } else if (ch > 0) startWipe(ch - 1, CH[ch - 1].steps - 1, -1); }
+}
+function jump(i) { if (wipe || i === ch) return; startWipe(i, 0, i > ch ? 1 : -1); wipe.fresh = true; }
+const slug = i => CH[i].name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const fromHash = () => { const k = decodeURIComponent(location.hash.slice(1)); const i = CH.findIndex((c, j) => slug(j) === k); return i; };
+addEventListener("hashchange", () => { const i = fromHash(); if (i >= 0 && i !== ch && !wipe) jump(i); });
+function ui() {
+	if (location.hash.slice(1) !== slug(ch)) history.replaceState(null, "", "#" + slug(ch));
+	[...mbar.children].forEach((d, i) => { d.classList.toggle("on", i === ch); d.classList.toggle("done", i < ch); });
+	[...nav.children].forEach((d, i) => { d.classList.toggle("on", i === ch); [...d.querySelectorAll("em")].forEach((e, j) => e.classList.toggle("on", i === ch && j <= step)); });
+	count.innerHTML = `<b>${String(ch + 1).padStart(2, "0")}</b> / ${String(CH.length).padStart(2, "0")} · ${CH[ch].name.toUpperCase()}${CH[ch].steps > 1 ? ` · ${step + 1}/${CH[ch].steps}` : ""}`;
+}
 
-					<div class="skill">
-						<span>Creativity</span>
-						<div class="bar">
-							<i class="active"></i><i class="active"></i><i class="active"></i
-							><i class="active"></i><i class="active"></i><i class="active"></i
-							><i class="active"></i><i></i><i></i><i></i>
-						</div>
-					</div>
+/* ---------- ink wipe with a readable hold ---------- */
+function drawWipe(ctx, w, h, k) {
+	const c = COVER / WIPE, f = k < c ? easeInOut(k / c) : 1 - easeInOut((k - c) / (1 - c));
+	if (f <= 0) return; ctx.save(); ctx.globalAlpha = f; ctx.fillStyle = PAPER; ctx.fillRect(0, 0, w, h); ctx.restore();
+}
 
-					<div class="skill">
-						<span>Communication</span>
-						<div class="bar">
-							<i class="active"></i><i class="active"></i><i class="active"></i
-							><i class="active"></i><i class="active"></i><i class="active"></i
-							><i class="active"></i><i class="active"></i><i></i><i></i>
-						</div>
-					</div>
-				</article>
+/* ---------- input ---------- */
+let acc = 0, accT = 0;
+addEventListener("wheel", e => { e.preventDefault(); if (now < lockUntil || wipe) { acc = 0; return; } if (now - accT > 0.3) acc = 0; accT = now; acc += e.deltaY; if (Math.abs(acc) > 40) { go(Math.sign(acc)); acc = 0; } }, { passive: false });
+addEventListener("keydown", e => {
+	const k = e.key;
+	if (["ArrowDown", "PageDown", " ", "ArrowRight", "j"].includes(k)) { e.preventDefault(); go(1, true); }
+	if (["ArrowUp", "PageUp", "ArrowLeft", "k"].includes(k)) { e.preventDefault(); go(-1, true); }
+});
+// touch: swipe = next/prev chapter, tap = select (Coast Guard ships); on the bottom sheet: tap or swipe up opens, swipe down closes
+let tt0 = null;
+addEventListener("touchstart", e => { const t = e.touches[0]; tt0 = { y: t.clientY, x: t.clientX, note: root.classList.contains("sheet") ? e.target.closest(".note.on") : null, at: now }; }, { passive: true });
+addEventListener("touchend", e => {
+	if (!tt0) return; const t = e.changedTouches[0], dy = tt0.y - t.clientY, dx = tt0.x - t.clientX, n = tt0.note, tap = Math.abs(dy) < 12 && Math.abs(dx) < 12; tt0 = null;
+	if (n) { const open = n.classList.contains("open"); if (tap) n.classList.toggle("open"); else if (dy > 30 && !open) n.classList.add("open"); else if (dy < -30 && open && n.scrollTop <= 0) n.classList.remove("open"); return; }
+	const sheet = document.querySelector(".note.on.open"); if (sheet) { sheet.classList.remove("open"); return; }
+	if (tap) { mouse = [t.clientX, t.clientY]; tapAt = now; return; }
+	if (Math.abs(dy) > 50 && Math.abs(dy) > Math.abs(dx)) go(Math.sign(dy)); // swipe up = next
+	else if (Math.abs(dx) > 50) { navH = true; go(Math.sign(dx)); navH = false; } // swipe left = next, right = previous
+}, { passive: true });
+addEventListener("mousemove", e => (mouse = [e.clientX, e.clientY]));
 
-				<article class="contact">
-					<div class="caption">
-						<img src="./icons/contact.svg" />
-						<h2>Contact</h2>
-					</div>
-					<ul>
-						<li>
-							<img src="./icons/phone.svg" />
-							<div class="info">+46 (0) 739 800 830</div>
-						</li>
-						<li>
-							<img src="./icons/mail.svg" />
-							<a class="info" href="mailto:bellstrand@gmail.com"
-								>bellstrand@gmail.com</a
-							>
-						</li>
-						<li>
-							<img src="./icons/github.svg" />
-							<a class="info" href="https://github.com/bellstrand"
-								>github.com/bellstrand</a
-							>
-						</li>
-						<li>
-							<img src="./icons/linkedin.svg" />
-							<a class="info" href="https://www.linkedin.com/in/bellstrand"
-								>linkedin.com/in/bellstrand</a
-							>
-						</li>
-					</ul>
-				</article>
-			</sidebar>
-
-			<div class="highlight">
-				<article class="timeline">
-					<div class="caption">
-						<img src="./icons/code.svg" />
-						<h2>Experience Highlight</h2>
-					</div>
-
-					<div class="experience">
-						<div class="date">2018 - 2024</div>
-						<div class="info">
-							<div class="title">InsertCoin - CTO/Software Architect</div>
-							Leading a team and development of a gamification platform
-							(GWEN) which helps partners to grow faster through,
-							seamless, Out-of-the-Box, democratized gamification.
-							<div class="tech">
-								[ GCP, Kubernetes, Docker, PostgreSQL, NodeJS, TypeScript,
-								Python, BigTable, Elasticsearch ]
-							</div>
-						</div>
-					</div>
-
-					<div class="experience">
-						<div class="date">2019 - 2019</div>
-						<div class="info">
-							<div class="title">Ruter AS - Cloud Architect</div>
-							Worked with AWS cloud platform building integrations for Ruters
-							combined mobility platform.
-							<div class="tech">
-								[ AWS, Kubernetes, Kotlin, Java, Postgres ]
-							</div>
-						</div>
-					</div>
-
-					<div class="experience">
-						<div class="date">2015 - 2016</div>
-						<div class="info">
-							<div class="title">
-								Swedish Coast Guard - Lead Software Developer
-							</div>
-							Development of a maritime sea-surveillance system called
-							“Sjöbasis”.
-							<div class="tech">
-								[ JavaScript, Java, C++, Postgres, OpenLayers, PostGIS, Docker,
-								ElasticSearch ]
-							</div>
-						</div>
-					</div>
-
-					<div class="experience">
-						<div class="date">2013 - 2013</div>
-						<div class="info">
-							<div class="title">Ericsson - Software Developer</div>
-							Development of payment solution aimed at the third world.
-							<div class="tech">[ Java, Oracle SQL, JavaScript ]</div>
-						</div>
-					</div>
-				</article>
-
-				<article class="timeline">
-					<div class="caption">
-						<img src="./icons/education.svg" />
-						<h2>Education</h2>
-					</div>
-
-					<div class="experience">
-						<div class="date">2011 - 2014</div>
-						<div class="info">
-							<div class="title">Bachelor of Science: Software Engineering</div>
-							Blekinge Institute of Technology, Karlskrona
-						</div>
-					</div>
-				</article>
-
-				<article>
-					<div class="caption">
-						<img src="./icons/rocket.svg" />
-						<h2>Skills</h2>
-					</div>
-
-					<div class="skill">
-						<span>TypeScript/NodeJS</span>
-						<div class="bar bar-full">
-							<i class="active"></i><i class="active"></i><i class="active"></i
-							><i class="active"></i><i class="active"></i><i class="active"></i
-							><i class="active"></i><i class="active"></i><i class="active"></i
-							><i class="active"></i>
-						</div>
-					</div>
-					<div class="skill">
-						<span>GCP/AWS Cloud</span>
-						<div class="bar bar-full">
-							<i class="active"></i><i class="active"></i><i class="active"></i
-							><i class="active"></i><i class="active"></i><i class="active"></i
-							><i class="active"></i><i class="active"></i><i class="active"></i
-							><i></i>
-						</div>
-					</div>
-					<div class="skill">
-						<span>Python</span>
-						<div class="bar bar-full">
-							<i class="active"></i><i class="active"></i><i class="active"></i
-							><i class="active"></i><i class="active"></i><i class="active"></i
-							><i class="active"></i><i class="active"></i><i></i><i></i>
-						</div>
-					</div>
-					<div class="skill">
-						<span>Kotlin/Java</span>
-						<div class="bar bar-full">
-							<i class="active"></i><i class="active"></i><i class="active"></i
-							><i class="active"></i><i class="active"></i><i class="active"></i
-							><i class="active"></i><i></i><i></i><i></i>
-						</div>
-					</div>
-					<div class="skill">
-						<span>CI/CD</span>
-						<div class="bar bar-full">
-							<i class="active"></i><i class="active"></i><i class="active"></i
-							><i class="active"></i><i class="active"></i><i class="active"></i
-							><i class="active"></i><i class="active"></i><i></i><i></i>
-						</div>
-					</div>
-
-					<div class="skill-list">
-						TypeScript, ES6, NodeJS, Deno, Python, Bash, C, C++, Ruby, Swift,
-						Rust, Go, Kotlin, Java, SQL, GraphQL, Docker, Git, GCP, AWS,
-						Terraform, BigTable, BigQuery, ElasticSearch, React, Aurelia,
-						Angular, OpenLayers, D3, Laravel
-					</div>
-				</article>
-			</div>
-		</page>
-
-		<page size="A4" class="page-2">
-			<article>
-				<div class="caption">
-					<img src="./icons/code.svg" />
-					<h2>Experience</h2>
-				</div>
-
-				<div class="experience">
-					<div class="date">2021 - 2024</div>
-					<div class="info">
-						<div class="title">
-							InsertCoin, Gothenburg - Chief Technical Officer
-						</div>
-					</div>
-				</div>
-
-				<div class="experience">
-					<div class="date">2018 - 2021</div>
-					<div class="info">
-						<div class="title">InsertCoin, Gothenburg - Software Architect</div>
-						Leading a team and development of a gamification platform (GWEN).
-						The platform helps partners to grow faster through, seamless,
-						Out-of-the-Box, democratized gamification
-						<div class="tech">
-							[ GCP, Kubernetes, Docker, PostgreSQL, NodeJS, TypeScript, Python,
-							BigTable, Elasticsearch ]
-						</div>
-					</div>
-				</div>
-
-				<div class="experience">
-					<div class="date">2019 - 2019</div>
-					<div class="info">
-						<div class="title">
-							Ruter AS, Oslo - Cloud Architect [as a consultant from CBO2]
-						</div>
-						Worked with AWS cloud platform building integrations for Ruters
-						combined mobility platform.
-						<div class="tech">[ AWS, Kubernetes, Kotlin, Java, Postgres ]</div>
-					</div>
-				</div>
-
-				<div class="experience">
-					<div class="date">2017 - 2018</div>
-					<div class="info">
-						<div class="title">
-							StenaIT, Gothenburg - Cloud Architect [as a consultant from CBO2]
-						</div>
-						Worked with Cloud Infrastructure in AWS.
-						<div class="tech">[ AWS, Terraform, Docker, NodeJS, C# ]</div>
-					</div>
-				</div>
-
-				<div class="experience">
-					<div class="date">2016 - 2017</div>
-					<div class="info">
-						<div class="title">
-							Improfy, Gothenburg - Lead Software Developer
-						</div>
-						Development of system for management consulting that carried out
-						surveys, analyzed data and presented reports. The summarized
-						information is used as a basis for further development of companies.
-						<div class="tech">
-							[ AWS, Docker, JavaScript, HTML, CSS, CoffeScript, C#, MSSQL,
-							Aurelia ]
-						</div>
-					</div>
-				</div>
-
-				<div class="experience">
-					<div class="date">2015 - 2016</div>
-					<div class="info">
-						<div class="title">
-							Swedish Coast Guard, Karlskrona - Lead Software Developer [as a
-							consultant from HiQ]
-						</div>
-						Development of a maritime sea-surveillance system called “Sjöbasis”.
-						An interactive view for sea-based information coordination with
-						ships in the Baltic Sea and along Norway, Denmark, England and
-						Sweden's coasts was presented on a map. In “Sjöbasis”, relevant
-						marine information is collected, processed and presented. The
-						information is then made available to Swedish authorities. Magnus
-						worked with the full-stack and took the lead architect role for the
-						front-end development.
-						<div class="tech">
-							[ JavaScript, HTML, CSS, Java, C++, PostgreSQL, OpenLayers,
-							Docker, PostGIS, Docker, ElasticSearch ]
-						</div>
-					</div>
-				</div>
-
-				<div class="experience">
-					<div class="date">2015 - 2015</div>
-					<div class="info">
-						<div class="title">
-							Five Point Five, Karlskrona - Lead Software Developer [as a
-							consultant from HiQ]
-						</div>
-						Development of 5Points, a web-based business development tool that
-						helps small business owners. The tool processes and presents the
-						company's status and compares to competitors in the same industry.
-						<div class="tech">
-							[ PHP, JavaScript, HTML, CSS, AngularJS, Laravel, D3 ]
-						</div>
-					</div>
-				</div>
-
-				<div class="experience">
-					<div class="date">2013 - 2016</div>
-					<div class="info">
-						<div class="title">
-							HiQ Inhouse, Karlskrona - Software Developer
-						</div>
-						Inhouse web development at HiQ’s office in Karlskrona. I worked
-						closley with a design agency creating websites and mobile
-						applications for: RC Syd, Blekinge Health Arena, STAC, Areva
-						Uddcomb, Falan Energiflis, Repona, Baga Waters and Reborn Lifestyle.
-						<div class="tech">
-							[ PHP, JavaScript, HTML, CSS, AngularJS, Laravel, D3, Wordpress ]
-						</div>
-					</div>
-				</div>
-
-				<div class="experience">
-					<div class="date">2013 - 2014</div>
-					<div class="info">
-						<div class="title">
-							Ericsson (Utility), Karlskrona - Software Developer [as a
-							consultant from HiQ]
-						</div>
-						Development of an interactive graph used in a "smart home solution"
-						to show the cost and environmental impact that household electricity
-						consumption has depending on which time you choose to, for example,
-						charge your electric car or run the washing machine / dishwasher.
-						The project was developed from scratch and utilized HTML5's canvas
-						elements to present the graphics.
-						<div class="tech">[ JavaScript, HTML, CSS, Canvas ]</div>
-					</div>
-				</div>
-
-				<div class="experience">
-					<div class="date">2013 - 2013</div>
-					<div class="info">
-						<div class="title">
-							Ericsson (E-Commerce), Karlskrona - Software Developer
-						</div>
-						Development of payment solution aimed at the third world. Magnus
-						worked with the development of alternative methods for
-						authentication and localization of merchants using NFC and GPS to
-						facilitate transactions via mobile phones. During the assignment,
-						Magnus worked with the full stack where he got to work with
-						everything from wireframes to database transactions.
-						<div class="tech">
-							[ Java, Oracle SQL, JavaScript, HTML, CSS, Sencha Touch ]
-						</div>
-					</div>
-				</div>
-
-				<div class="experience">
-					<div class="date">2012 - 2012</div>
-					<div class="info">
-						<div class="title">3D Vision, Karlskrona - Software Developer</div>
-						Developing a 360o apartment view that used by brokers to let users
-						enter a digital apartment and modify the appearance of wallpaper,
-						cabinets, doors and kitchens.
-						<div class="tech">[ JavaScript, HTML, CSS, MongoDB, WebGL ]</div>
-					</div>
-				</div>
-
-				<!-- <div class="experience">
-					<div class="date">2006 - 2013</div>
-					<div class="info">
-						<div class="title">Restaurang Solrosen, Göteborg - Bartender</div>
-						Worked as bartender, waiter and kitchen staff.
-					</div>
-				</div> -->
-			</article>
-		</page>
-	</body>
+/* ---------- loop ---------- */
+let t0 = null;
+function loop(ms) {
+	t0 ??= ms; now = (ms - t0) / 1000;
+	if (wipe && !wipe.swapped && now - wipe.start >= COVER) {
+		wipe.swapped = true; ch = wipe.to; step = wipe.toStep;
+		const fresh = wipe.dir > 0 || wipe.fresh;
+		chapStart = fresh ? now + HOLD : now - 60; stepStart = fresh ? chapStart : now - 60;
+	}
+	const { ctx, w, h } = fit(canvas);
+	if (isM()) { const n = noteEls.find(n => +n.dataset.ch === ch && n.classList.contains("note")); MOB.peek = n ? n.offsetHeight : 0; } // scenes lay out above the always-visible card
+	// transition: the old chapter drifts away and fades to paper, the new one drifts in from the other side
+	const wk = wipe ? (now - wipe.start) / WIPE : 1, drift = wipe ? (wk < COVER / WIPE ? -easeInOut(wk / (COVER / WIPE)) : 1 - easeInOut((wk - COVER / WIPE) / (REVEAL / WIPE))) * 26 * wipe.dir : 0;
+	ctx.save(); if (drift) ctx.translate(...(isM() && wipe.h ? [drift, 0] : [0, drift]));
+	CH[ch].draw(ctx, w, h, { step, tChap: now - chapStart, tStep: now - stepStart, time: now, mouse, tapAt, variant });
+	ctx.restore();
+	const held = !!CH[ch].hold && now - chapStart < CH[ch].hold; // let the rewind play before the card shows
+	noteEls.forEach(n => { const on = +n.dataset.ch === ch && +n.dataset.step === step && !wipe && !held; n.classList.toggle("on", on); if (!on) n.classList.remove("open"); });
+	if (wipe) { const k = (now - wipe.start) / WIPE; if (k >= 1) { wipe = null; ui(); } else drawWipe(ctx, w, h, k); }
+	requestAnimationFrame(loop);
+}
+const startCh = fromHash() >= 0 ? fromHash() : clamp(+(qs.get("ch") || 0), 0, CH.length - 1), startStep = clamp(+(qs.get("step") || 0), 0, CH[startCh].steps - 1);
+Promise.all(["40px Anton", "20px 'Special Elite'", "20px 'Permanent Marker'", "700 40px 'Stardos Stencil'"].map(f => document.fonts.load(f))).finally(() => {
+	ch = startCh; step = startStep; chapStart = 0.1; stepStart = startStep ? 0.1 : 0.1; setMode(); addEventListener("resize", setMode); ui();
+	requestAnimationFrame(loop);
+});
+</script>
+</body>
 </html>
