@@ -116,7 +116,7 @@ function drawBRP(ctx, w, h, st) {
 	const hx = ngon(cx, cy, core, 6, 0), ca = a(0.2, 0.8);
 	fillPoly(ctx, hx, INK, ca); pencil(ctx, ngon(cx, cy, core * 1.12, 6, 0), ca, 8, INK, 1.2, 2, true);
 	ctx.save(); ctx.globalAlpha = ca; ctx.strokeStyle = RED; ctx.lineWidth = 1.5; ctx.setLineDash([4, 6]); ctx.lineDashOffset = -time * 12; ctx.beginPath(); ctx.arc(cx, cy, core * 1.45, 0, TAU); ctx.stroke(); ctx.restore();
-	txt(ctx, cx, cy + core * 0.12, "GWEN", core * 0.5, PAPER, "Anton", "center", ca); txt(ctx, cx, cy + core * 0.42, "LOYALTY ENGINE", 10, PAPER, "Special Elite", "center", ca);
+	txt(ctx, cx, cy - core * 0.02, "LOYALTY", core * 0.36, PAPER, "Anton", "center", ca); txt(ctx, cx, cy + core * 0.34, "ENGINE", core * 0.36, PAPER, "Anton", "center", ca);
 	tape(ctx, cx - R * 0.5, cy - R * 0.82 - 46, "BRP LOYALTY · CLIENT BY CLIENT", -0.02, a(1, 0.6), INK, PAPER, 12);
 	const wa = smooth(p, 7, 7.6) * out;
 	tape(ctx, cx - R * 0.42, cy + R * 0.82 + 52, "WONDER · EVERY CLIENT · ONE GO", 0.02, wa, RED, PAPER, 12);
@@ -149,7 +149,7 @@ function drawCoin(ctx, w, h, st) {
 	gear(ctx, EX + EW - 6, EY - 4, u * 0.06, 10, time * 0.5, a(0.4));
 	gear(ctx, EX + EW + u * 0.075, EY + u * 0.06, u * 0.038, 7, -time * 0.5 * (10 / 7) + 0.2, a(0.5));
 	panel(ctx, EX, EY, EW, EH, a(0.3, 0.6), -0.01);
-	tape(ctx, EX + 14, EY + 6, "GWEN · RULES ENGINE", -0.02, a(0.5, 0.6), INK, PAPER, 12);
+	tape(ctx, EX + 14, EY + 6, "GWEN · GAMIFY THE WORLD ENGINE", -0.02, a(0.5, 0.6), INK, PAPER, 12);
 	const fire = t > 2 ? 1 - smooth((time % P) / P, 0, 0.5) : 0;
 	RULE.forEach((s, i) => txt(ctx, EX + 14, EY + 44 + i * 22, s, Math.min(13, EW / 24), i === 2 ? RED : INK, "Special Elite", "left", a(0.8 + i * 0.15, 0.4)));
 	if (fire > 0) { ring(ctx, EX + EW - 30, EY + EH - 26, 12 + (1 - fire) * 10, 1, RED, 2 * fire); txt(ctx, EX + EW - 64, EY + EH - 46, "FIRED", 11, RED, "Special Elite", "left", fire); }
