@@ -1,0 +1,22 @@
+<!DOCTYPE html><meta charset="utf-8"><meta name="robots" content="noindex"><base href="/">
+<style>body{margin:0;background:#888}canvas{display:block}</style>
+<script src="js/tp-art.js"></script><script src="js/tp-f4.js"></script>
+<script>
+// renders the avatar (360px, shown at ~110px in the signature) from the site's own portrait code
+const P = 360;
+const V = {
+  final: { S: 560, x: -122, y: -50, ink: { ...INK_FULL, side: 0, ring: 0.8 }, sx: .795, sw: .15 },
+};
+portrait.img.addEventListener("load", () => setTimeout(() => {
+  for (const [id, v] of Object.entries(V)) {
+    const c = document.createElement("canvas"); c.id = id; c.width = c.height = P; document.body.append(c);
+    const g = c.getContext("2d"); g.fillStyle = "#efe8dc"; g.fillRect(0, 0, P, P);
+    slash(g, v.x + v.S * v.sx, -30, P + 30, v.S * v.sw, 1, 5);
+    let L = v.ink ? maskedPhoto(v.S, REAL, 11) : null;
+    if (!L) { L = document.createElement("canvas"); L.width = L.height = v.S; const q = L.getContext("2d"); q.drawImage(photoLayer(v.S, REAL), 0, 0); q.globalCompositeOperation = "destination-in";
+      q.beginPath(); q.ellipse(v.S*.52, v.S*.42, v.S*.23, v.S*.33, -.05, 0, TAU); q.fill(); }
+    g.globalCompositeOperation = "multiply"; g.drawImage(L, v.x, v.y);
+  }
+  document.title = "ready";
+}, 300));
+</script>
